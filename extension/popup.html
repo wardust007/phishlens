@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PhishLens — Look before you click</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="extension">
+  <header>
+    <span class="brand"><span class="logo">◈</span> PhishLens</span>
+    <span class="private"><i></i> Runs locally</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <span class="eyebrow">PHISHLENS // CHECK BEFORE YOU CLICK</span>
+      <h1>Spot the <em>red flags.</em></h1>
+    </section>
+
+    <div class="workspace">
+      <section class="card scanner">
+        <div class="tabs" role="tablist" aria-label="Check type">
+          <button type="button" id="domainTab" role="tab" aria-selected="true">◎ &nbsp; Domain or link</button>
+          <button type="button" id="emailTab" role="tab" aria-selected="false">✉ &nbsp; Email</button>
+        </div>
+
+        <button type="button" id="currentPage" class="download extension-tool">◎ Use current page</button>
+        <a class="download extension-tool" id="openLive" target="_blank" rel="noopener noreferrer">↗ Live checks in web app</a>
+        <p class="hint">VirusTotal, DNS, domain age, attachment and DKIM checks run in the web app. Nothing is sent until you press Check there.</p>
+
+        <form id="scanForm" novalidate>
+          <label id="inputLabel" for="input">What would you like to check?</label>
+          <p id="hint" class="hint">Paste a domain or a complete web address.</p>
+          <textarea id="input" spellcheck="false" required maxlength="100000" aria-describedby="hint error"></textarea>
+
+          <div id="emailFields" hidden>
+            <label for="sender">Sender address <span class="optional">optional</span></label>
+            <input id="sender" type="email" placeholder="e.g. support@example.com">
+            <label for="expected">Expected organization domain <span class="optional">optional</span></label>
+            <input id="expected" placeholder="e.g. example.com">
+          </div>
+
+          <p id="error" role="alert"></p>
+          <button class="primary" type="submit">Check for phishing <span>↗</span></button>
+        </form>
+
+        <div class="examples">
+          <span>Try an example</span>
+          <button type="button" id="suspicious">Suspicious</button>
+          <button type="button" id="ordinary">Ordinary</button>
+        </div>
+        <p class="privacy">♧ &nbsp; Your input stays in this browser. The extension makes no network requests and never opens pasted links.</p>
+      </section>
+
+      <section id="result" class="card result" aria-live="polite">
+        <div class="empty-icon">⌕</div>
+        <span class="eyebrow">SYSTEM READY</span>
+        <h2>Awaiting your first check.</h2>
+        <p>Your results will appear here, with the signals we found and what to do next.</p>
+      </section>
+    </div>
+
+    <aside class="notice">
+      <span>ⓘ</span>
+      <p><b>A helpful check, not a safety guarantee.</b> The extension uses offline pattern checks only. It does not query threat databases, domain age, DNS, attachments or sender authenticity. New and sophisticated phishing can go undetected.</p>
+    </aside>
+  </main>
+
+  <script src="engine.js"></script>
+  <script src="ui.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

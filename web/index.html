@@ -1,1 +1,128 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Check phishing patterns, live DNS and reputation, registration age, attachment hashes, and email DKIM signatures."><title>PhishLens — Look before you click</title><link rel="stylesheet" href="style.css"></head><body><header><a class="brand" href="./"><span class="logo">◈</span> PhishLens</a><span class="private"><i></i> Private by design</span></header><main><section class="intro"><span class="eyebrow">PHISHLENS // CHECK BEFORE YOU CLICK</span><h1>Spot the <em>red flags.</em></h1><p>Paste a link or email. Get a clear explanation.</p></section><div class="workspace"><section class="card scanner"><div class="tabs" role="tablist" aria-label="Check type"><button id="domainTab" role="tab" aria-selected="true">◎ &nbsp; Domain or link</button><button id="emailTab" role="tab" aria-selected="false">✉ &nbsp; Email</button></div><form id="scanForm"><label id="inputLabel" for="input">What would you like to check?</label><p id="hint" class="hint">Paste a domain or a complete web address.</p><textarea id="input" spellcheck="false" placeholder="e.g. example.com or https://example.com/login" required maxlength="100000" aria-describedby="hint error"></textarea><div id="emailFields" hidden><label for="sender">Sender address <span class="optional">optional</span></label><input id="sender" placeholder="e.g. support@example.com" type="email"><label for="expected">Expected organization domain <span class="optional">optional</span></label><input id="expected" placeholder="e.g. paypal.com"></div><label for="eml" id="emlLabel" hidden>Original email (.eml, up to 2 MB)</label><input type="file" id="eml" accept=".eml,message/rfc822" hidden><label for="files">Attachments <span class="optional">optional · up to 5 files, 10 MB each</span></label><input type="file" id="files" multiple><label class="check-option"><input type="checkbox" id="live" checked> Enable live checks</label><p class="hint">Live checks share domain names with Google DNS, Cloudflare malware DNS and RDAP registries. If you supply a VirusTotal key, domain names and attachment hashes are sent to VirusTotal. Email content and file bytes stay in your browser.</p><details class="api-settings"><summary>VirusTotal API key (optional)</summary><input type="password" id="vtKey" autocomplete="off" placeholder="Your VirusTotal API key" aria-label="VirusTotal API key"><p class="hint">Used only for this scan, sent securely through this app to VirusTotal, and not saved. API limits and existing-report coverage apply. Files are never uploaded.</p></details><p id="error" role="alert"></p><button class="primary" type="submit">Check for phishing <span>↗</span></button></form><div class="examples"><span>Try an example</span><button id="suspicious">Suspicious</button><button id="ordinary">Ordinary</button></div><p class="privacy">♧ &nbsp; Email and file bytes stay local. Live lookups share domains and optional file hashes. Links are never opened.</p></section><section id="result" class="card result" aria-live="polite"><div class="empty-icon">⌕</div><span class="eyebrow">SYSTEM READY</span><h2>Awaiting your first check.</h2><p>Your results will appear here, with the signals we found and what to do next.</p><div class="empty-tags"><span>Domain patterns</span><span>Email language</span><span>Link inspection</span></div></section></div><details class="extension-panel validation-panel"><summary>Validate the detector // 12 sample cases</summary><p>Run the actual offline detection rules against curated domains and emails. See each expected result, observed finding, and pass/fail status. Samples are never opened or sent to live providers.</p><p class="hint">This checks specific functions; it does not measure real-world detection accuracy. Live providers, attachments and DKIM have separate checks and limitations.</p><div class="validation-actions"><button type="button" class="download" id="runValidation">Run validation</button><button type="button" class="download" id="downloadValidation" disabled>Download results (.json)</button></div><div id="validationResults" aria-live="polite"><p>Ready. Select Run validation to inspect the results.</p></div></details><details class="extension-panel"><summary>Get the browser extension — Chrome &amp; Edge</summary><p>Check the current page from your toolbar, or paste a suspicious email. Offline pattern checks run locally. For live checks, the extension opens the secure web app, where you can review and scan the domain or email. No background browsing access.</p><a href="phishlens-extension.zip" download>↓ Download browser extension (.zip)</a><ol><li>Download and extract the ZIP.</li><li>Open <b>chrome://extensions</b> or <b>edge://extensions</b>.</li><li>Turn on <b>Developer mode</b>, select <b>Load unpacked</b>, and choose the extracted folder containing manifest.json.</li><li>Pin PhishLens to your toolbar. Open it and select <b>Use current page</b>.</li></ol><p>This is a locally installed extension, not a Chrome Web Store listing.</p></details><section class="how"><div><span class="step">01</span><h3>Paste, don’t click</h3><p>Copy a domain, link, or email into the checker.</p></div><div><span class="step">02</span><h3>Understand the signals</h3><p>See the reasons behind the assessment in plain English.</p></div><div><span class="step">03</span><h3>Choose your next step</h3><p>Verify independently before sharing information.</p></div></section><aside class="notice"><span>ⓘ</span><p><b>A helpful check, not a safety guarantee.</b> Live lookups can fail or miss threats. Attachment checks inspect file types and known SHA-256 reports, not file contents with antivirus. DKIM requires the original .eml and supported signatures; SPF and overall DMARC are not verified. Never treat an unlisted result as proof of safety.</p></aside></main><footer><span class="brand small">◈ PhishLens</span><span>Pause. Check. Proceed thoughtfully.</span></footer><script src="engine.js"></script><script src="deep.js"></script><script src="app.js"></script><script src="validation.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Check phishing patterns, live DNS, VirusTotal reputation, registration age, attachment hashes and email DKIM signatures.">
+  <title>PhishLens — Look before you click</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><span class="logo">◈</span> PhishLens</a>
+    <span class="private"><i></i> Private by design</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <span class="eyebrow">PHISHLENS // CHECK BEFORE YOU CLICK</span>
+      <h1>Spot the <em>red flags.</em></h1>
+      <p>Paste a link or email. Get a clear explanation, with VirusTotal's verdict alongside ours.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="card scanner">
+        <div class="tabs" role="tablist" aria-label="Check type">
+          <button type="button" id="domainTab" role="tab" aria-selected="true">◎ &nbsp; Domain or link</button>
+          <button type="button" id="emailTab" role="tab" aria-selected="false">✉ &nbsp; Email</button>
+        </div>
+
+        <form id="scanForm" novalidate>
+          <label id="inputLabel" for="input">What would you like to check?</label>
+          <p id="hint" class="hint">Paste a domain or a complete web address.</p>
+          <textarea id="input" spellcheck="false" required maxlength="100000" aria-describedby="hint error"></textarea>
+
+          <div id="emailFields" hidden>
+            <label for="sender">Sender address <span class="optional">optional</span></label>
+            <input id="sender" type="email" placeholder="e.g. support@example.com">
+            <label for="expected">Expected organization domain <span class="optional">optional</span></label>
+            <input id="expected" placeholder="e.g. example.com">
+          </div>
+
+          <label for="eml" id="emlLabel" hidden>Original email (.eml, up to 2 MB)</label>
+          <input type="file" id="eml" accept=".eml,message/rfc822" hidden>
+
+          <label for="files">Attachments <span class="optional">optional · up to 5 files, 10 MB each</span></label>
+          <input type="file" id="files" multiple>
+
+          <label class="check-option"><input type="checkbox" id="live" checked> Enable live checks</label>
+          <p class="hint" id="liveHint">
+            Live checks share domain names with Google DNS, Cloudflare malware DNS, RDAP registries and VirusTotal.
+            If you paste a full link, the full link is also looked up on VirusTotal, so remove personal tokens or IDs first.
+            Attachments are hashed in your browser; only the SHA-256 hash is looked up. See <a href="#privacy">privacy</a>.
+          </p>
+
+          <p id="error" role="alert"></p>
+          <button class="primary" type="submit">Check for phishing <span>↗</span></button>
+        </form>
+
+        <div class="examples">
+          <span>Try an example</span>
+          <button type="button" id="suspicious">Suspicious</button>
+          <button type="button" id="ordinary">Ordinary</button>
+        </div>
+        <p class="privacy">♧ &nbsp; Email and file bytes stay local. Live lookups share domains, links you paste and file hashes. Links are never opened.</p>
+      </section>
+
+      <section id="result" class="card result" aria-live="polite">
+        <div class="empty-icon">⌕</div>
+        <span class="eyebrow">SYSTEM READY</span>
+        <h2>Awaiting your first check.</h2>
+        <p>Your results will appear here, with the signals we found and what to do next.</p>
+        <div class="empty-tags"><span>Domain patterns</span><span>VirusTotal verdict</span><span>Link inspection</span></div>
+      </section>
+    </div>
+
+    <details class="panel validation-panel">
+      <summary>Validate the detector // 12 sample cases</summary>
+      <p>Run the actual offline detection rules against curated domains and emails. See each expected result, observed finding, and pass/fail status. Samples are never opened or sent to live providers.</p>
+      <p class="hint">This checks specific functions; it does not measure real-world detection accuracy. Live providers, attachments and DKIM have separate checks and limitations.</p>
+      <div class="validation-actions">
+        <button type="button" class="download" id="runValidation">Run validation</button>
+        <button type="button" class="download" id="downloadValidation" disabled>Download results (.json)</button>
+      </div>
+      <div id="validationResults" aria-live="polite"><p>Ready. Select Run validation to inspect the results.</p></div>
+    </details>
+
+    <details class="panel" id="extension">
+      <summary>Get the browser extension — Chrome &amp; Edge</summary>
+      <p>Check the current page from your toolbar, or paste a suspicious email. Pattern checks run offline inside the extension. For VirusTotal, DNS and other live checks, it opens this web app with the domain filled in. It asks only for the <b>activeTab</b> permission: no background access to your browsing.</p>
+      <a class="download-link" href="phishlens-extension.zip" download>↓ Download browser extension (.zip)</a>
+      <ol>
+        <li>Download the ZIP and extract it. You get a folder named <b>phishlens-extension</b>.</li>
+        <li>Open <b>chrome://extensions</b> (or <b>edge://extensions</b>) in a new tab.</li>
+        <li>Turn on <b>Developer mode</b> (top right).</li>
+        <li>Select <b>Load unpacked</b> and choose the extracted <b>phishlens-extension</b> folder (the one containing manifest.json).</li>
+        <li>Pin PhishLens from the puzzle-piece menu, open it on any page, and select <b>Use current page</b>.</li>
+      </ol>
+      <p>Keep the folder where it is: the browser loads the extension from it. To update, replace the folder's contents and select the reload icon on the extension's card. This is a developer install, not a Chrome Web Store listing.</p>
+    </details>
+
+    <section class="how">
+      <div><span class="step">01</span><h3>Paste, don’t click</h3><p>Copy a domain, link, or email into the checker.</p></div>
+      <div><span class="step">02</span><h3>Understand the signals</h3><p>See the reasons behind the assessment in plain English.</p></div>
+      <div><span class="step">03</span><h3>Choose your next step</h3><p>Verify independently before sharing information.</p></div>
+    </section>
+
+    <aside class="notice" id="privacy">
+      <span>ⓘ</span>
+      <div>
+        <p><b>Privacy.</b> Email text and file contents never leave your browser. With live checks on, domain names go to Google DNS, Cloudflare and RDAP registries, and domains, links you paste and attachment hashes go to <a href="https://www.virustotal.com/" target="_blank" rel="noopener noreferrer">VirusTotal</a> through this site's server. PhishLens only reads VirusTotal's existing reports and never submits anything for a new scan. VirusTotal still receives each lookup and handles it under its own <a href="https://docs.virustotal.com/docs/terms-of-service" target="_blank" rel="noopener noreferrer">terms</a> and <a href="https://docs.virustotal.com/docs/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a>; anything submitted to VirusTotal is shared with its security community. Don't check links that contain personal tokens, and turn off live checks for fully offline analysis.</p>
+        <p><b>A helpful check, not a safety guarantee.</b> Live lookups can fail or miss threats. A clean or missing VirusTotal report is not proof of safety. Attachment checks inspect file types and known SHA-256 reports, not file contents with antivirus. DKIM requires the original .eml and supported signatures; SPF and overall DMARC are not verified.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <span class="brand small">◈ PhishLens</span>
+    <span>Pause. Check. Proceed thoughtfully.</span>
+  </footer>
+
+  <script src="engine.js"></script>
+  <script src="ui.js"></script>
+  <script src="dkim.js"></script>
+  <script src="live.js"></script>
+  <script src="app.js"></script>
+  <script src="validation.js"></script>
+</body>
+</html>

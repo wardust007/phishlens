@@ -1,10 +1,28 @@
 PhishLens for Chrome and Edge
+=============================
 
-1. Extract this ZIP into a folder.
-2. Visit chrome://extensions or edge://extensions.
-3. Enable Developer mode, click Load unpacked, and select this folder.
-4. Pin PhishLens. Click its toolbar icon, then Use current page, or paste a domain or email.
+Install (about one minute)
+1. Extract this ZIP. You get a folder named "phishlens-extension".
+2. Open chrome://extensions (or edge://extensions) in a new tab.
+3. Turn on Developer mode (top right).
+4. Click "Load unpacked" and select the "phishlens-extension" folder
+   (the one that contains manifest.json).
+5. Pin PhishLens from the puzzle-piece menu. Open it on any web page and
+   click "Use current page", or paste a domain, link or email.
 
-Permission: activeTab gives temporary access to the current tab when you open the extension. No host permissions, background scanning, analytics, remote requests, or storage. Email checks run entirely locally.
+Keep the folder where it is: the browser loads the extension from it.
+To update: replace the folder's contents, then click the reload icon on the
+PhishLens card in chrome://extensions.
 
-Pattern checks are not a safety guarantee. Live reputation and sender authenticity are not checked.
+Permissions
+Only "activeTab": the extension can read the address of the tab you are on,
+and only after you open it there. No host permissions, no background scanning,
+no analytics, no storage, and the extension makes no network requests.
+
+What it checks
+Offline pattern checks for links, domains and email text. For VirusTotal,
+DNS, domain age, attachment hashes and DKIM, click "Live checks in web app":
+it opens the PhishLens website with the domain filled in, and nothing is
+sent until you press Check there.
+
+Pattern checks are not a safety guarantee.

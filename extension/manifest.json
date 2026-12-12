@@ -1,1 +1,28 @@
-{"manifest_version": 3, "name": "PhishLens \u2014 Phishing Checker", "version": "1.1.0", "description": "Check domains, links and email text for phishing patterns. Local analysis with clear explanations.", "permissions": ["activeTab"], "action": {"default_title": "Check with PhishLens", "default_popup": "index.html"}, "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'self'"}}
+{
+  "manifest_version": 3,
+  "name": "PhishLens — Phishing Checker",
+  "short_name": "PhishLens",
+  "version": "1.2.0",
+  "description": "Check domains, links and email text for phishing patterns, with plain-English explanations. Runs locally.",
+  "minimum_chrome_version": "111",
+  "permissions": ["activeTab"],
+  "action": {
+    "default_title": "Check with PhishLens",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  }
+}
